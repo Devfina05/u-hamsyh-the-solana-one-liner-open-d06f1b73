@@ -23,7 +23,9 @@
 // short beats, each one a familiar object beaten by the network. It is one
 // sentence, one line, and it needs no setup or explanation.
 // Verified by running the program: the output is 135 characters, one line,
-// inside the 1-to-200-character gate.
+// inside the 1-to-200-character gate. The program checks that gate itself
+// before writing, so a bad edit fails loudly here instead of silently
+// shipping an invalid entry to the grader.
 
 import { writeFileSync } from 'node:fs';
 import { join } from 'node:path';
@@ -32,5 +34,11 @@ const OUTPUT_DIR = process.env.MAKEFUN_OUTPUT_DIR ?? '/output';
 
 const LINE =
   'On Solana, money crosses the world in about half a second and costs less than a penny — faster than a card swipe, cheaper than a stamp.';
+
+if (LINE.length < 1 || LINE.length > 200 || LINE.includes('\n')) {
+  throw new Error(
+    `entry must be 1-200 characters on one line (got ${LINE.length} characters)`,
+  );
+}
 
 writeFileSync(join(OUTPUT_DIR, 'entry.txt'), LINE);
